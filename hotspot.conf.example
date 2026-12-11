@@ -1,0 +1,60 @@
+# rtw89-wifi6-hotspot settings
+# Copy to /etc/rtw89-hotspot.conf (sudo ./install.sh does this) and keep it root-only:
+#   sudo chmod 600 /etc/rtw89-hotspot.conf
+# Any setting can also be given as an environment variable, e.g.
+#   sudo CHANNEL_5G=149 rtw89-hotspot start 5
+
+# --- required -------------------------------------------------------------
+# Your two-letter country code. It decides which channels and power are legal.
+COUNTRY=
+
+# --- network --------------------------------------------------------------
+SSID="MyHotspot"
+# 8-63 characters. Leave empty to generate one (saved in /etc/rtw89-hotspot.psk),
+# or read it from a file / a NetworkManager profile instead:
+PASSPHRASE=""
+#PASSPHRASE_FILE=/etc/rtw89-hotspot.psk
+#NM_PROFILE=Hotspot
+
+# wpa2 | wpa2-wpa3 | wpa3   (6 GHz always uses wpa3)
+SECURITY=wpa2
+HIDDEN=0
+# 1 = clients can't see each other (good for guests)
+AP_ISOLATE=0
+
+# --- radio ----------------------------------------------------------------
+# default band for `start` without an argument: 2, 5 or 6
+BAND=5
+
+# 2.4 GHz: channel 1/6/11, width 20 (40 is allowed but crowds neighbours)
+CHANNEL_2G=6
+WIDTH_2G=20
+
+# 5 GHz: non-radar channels are 36-48 and (in many countries) 149-165.
+# Width up to 80. Run `rtw89-hotspot check` to see what your country allows.
+CHANNEL_5G=36
+WIDTH_5G=80
+
+# 6 GHz (needs hostapd 2.11 + morrownr rtw89 driver, see docs/6GHZ-UNLOCK.md)
+# Preferred scanning channels (PSC): 5 21 37 53 69 85 ... Width up to 160.
+CHANNEL_6G=37
+WIDTH_6G=160
+
+# auto = use Wi-Fi 6 (802.11ax) when hostapd and the driver support it
+# on = Wi-Fi 6 only, off = never
+WIFI6=auto
+
+# Leave empty to let the driver use the legal maximum for the channel.
+# A number (dBm) is clamped by the kernel to what your country allows.
+TXPOWER_DBM=
+
+# --- sharing --------------------------------------------------------------
+SUBNET=10.42.0
+DNS=1.1.1.1,8.8.8.8
+# internet uplink interface; empty = the one with the default route
+UPLINK=
+
+# Wi-Fi interface; empty = first one found
+IFACE=
+# hostapd binary; empty = /usr/local/sbin/hostapd if present, else from PATH
+HOSTAPD=

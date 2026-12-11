@@ -1,0 +1,15 @@
+[Unit]
+Description=Wi-Fi 6 hotspot (rtw89-wifi6-hotspot)
+Documentation=https://github.com/abhiramgcos/rtw89-wifi6-hotspot
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rtw89-hotspot start
+ExecStop=/usr/local/sbin/rtw89-hotspot stop
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

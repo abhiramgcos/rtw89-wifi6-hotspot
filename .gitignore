@@ -1,0 +1,4 @@
+hotspot.conf
+*.psk
+build/
+*.log
