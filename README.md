@@ -39,9 +39,18 @@ $ sudo rtw89-hotspot start 6
 
 | Laptop | Card | OS / kernel | Result |
 |---|---|---|---|
-| ASUS TUF Gaming F16 (FX608JPR) | RTL8852CE (2×2, Wi-Fi 6E) | Ubuntu 22.04, kernel 6.8 | 5 GHz 80 MHz, Wi-Fi 5: 3 clients, up to 702 Mbps link · 5 GHz 80 MHz, Wi-Fi 6: AP up · 6 GHz 160 MHz: AP up at 24 dBm |
+| ASUS TUF Gaming F16 (FX608JPR) | RTL8852CE (2×2, Wi-Fi 6E) | Ubuntu 22.04, kernel 6.8, hostapd 2.11 | see below |
 
-2.4 GHz and other rtw89 cards (RTL8852BE, RTL8851BE, RTL8922AE, and USB adapters) should work the same way, but haven't been tested yet. Reports are welcome; please include the output of `rtw89-hotspot check`. The script isn't tied to Realtek: any card whose driver supports AP mode through `nl80211` should work.
+On that laptop:
+
+| Band | Mode | Result |
+|---|---|---|
+| 5 GHz, ch 36 | 80 MHz, Wi-Fi 6 | ✓ 3 clients at once; a Wi-Fi 6 phone linked at **1200.9 Mbps** both ways (HE-MCS 11, 2 streams), a Wi-Fi 5 device at 867 Mbps |
+| 5 GHz, ch 149 | 80 MHz, Wi-Fi 5 (Ubuntu hostapd 2.10) | ✓ 3 clients, up to 702 Mbps link |
+| 2.4 GHz, ch 6 | 20 MHz, Wi-Fi 6 | ✓ AP up (no client test recorded yet) |
+| 6 GHz, ch 37 | 160 MHz, Wi-Fi 6E, WPA3 | ✓ AP up at 24 dBm with [the unlock](docs/6GHZ-UNLOCK.md) (no 6E client test recorded yet) |
+
+Other rtw89 cards (RTL8852BE, RTL8851BE, RTL8922AE, and USB adapters) should work the same way, but haven't been tested yet. Reports are welcome; please include the output of `rtw89-hotspot check`. The script isn't tied to Realtek: any card whose driver supports AP mode through `nl80211` should work.
 
 ## Requirements
 
